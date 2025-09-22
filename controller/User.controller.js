@@ -34,11 +34,13 @@ export const register = async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "1h" }
     );
-    res.cookie("token", token, {
-      httpOnly: true, // cannot be accessed by JS
-      sameSite: "strict", // protect against CSRF
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 1 hour
-    });
+ res.cookie("token", token, {
+   httpOnly: true, // cannot be accessed by JS (good!)
+   secure: process.env.NODE_ENV === "production", // cookie only sent over HTTPS in prod
+   sameSite: "lax", // "lax" allows sending cookie on top-level navigation; "strict" may break cross-site logins
+   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+ });
+
     return res.status(201).json({
       message: "User Created Successfully",
       user: {
@@ -72,11 +74,13 @@ export const login= async (req, res) => {
       process.env.JWT_SECRET, 
       { expiresIn: "1h" }
     );
-    res.cookie("token", token, {
-      httpOnly: true, // cannot be accessed by JS
-      sameSite: "strict", // protect against CSRF
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 1 hour
-    });
+res.cookie("token", token, {
+  httpOnly: true, // cannot be accessed by JS (good!)
+  secure: process.env.NODE_ENV === "production", // cookie only sent over HTTPS in prod
+  sameSite: "lax", // "lax" allows sending cookie on top-level navigation; "strict" may break cross-site logins
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+});
+
     return res.status(200).json({
       message: "Login Successful",
       user: {
