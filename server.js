@@ -16,10 +16,12 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors({
-    origin: 'http://localhost:5173', // Replace with your frontend URL
+app.use(
+  cors({
+    origin: "https://blog-post-0c3p.onrender.com", // Replace with your frontend URL
     credentials: true,
-}));
+  })
+);
 // Connect to the database
 connectDB();
 
