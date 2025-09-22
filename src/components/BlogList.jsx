@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = "http://localhost:4000";
+const API_URL = "https://blog-post-backend-52r5.onrender.com";
 
 const BlogList = () => {
   const [blogs, setBlogs] = useState([]);
