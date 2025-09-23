@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = "http://localhost:4000"; // Adjust as needed
+const API_URL = "https://blog-post-backend-z44y.onrender.com"; // Adjust as needed
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -36,7 +36,7 @@ const Login = () => {
       if (res.ok) {
         if (isLogin) {
           // store user info in context
-            login(data.token, data.user);
+          login(data.token, data.user);
           navigate("/blogs"); // redirect to blogs after login
         } else {
           setIsLogin(true);
