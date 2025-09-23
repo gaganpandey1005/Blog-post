@@ -36,7 +36,7 @@ const Login = () => {
       if (res.ok) {
         if (isLogin) {
           // store user info in context
-          login(data.user);
+            login(data.token, data.user);
           navigate("/blogs"); // redirect to blogs after login
         } else {
           setIsLogin(true);
