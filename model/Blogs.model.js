@@ -1,16 +1,30 @@
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
 
-const blogSchema = new mongoose.Schema(
+const { Schema, model } = mongoose;
+
+const blogSchema = new Schema(
   {
     authorId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: Schema.Types.ObjectId,
       ref: "Users",
       required: true,
     },
-    title: { type: String, required: true },
-    content: { type: String, required: true },
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    content: {
+      type: String,
+      required: true,
+      trim: true,
+    },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+  }
 );
-const Blogs=mongoose.model("Blogs", blogSchema);
-export default Blogs;
+
+const Blog = model("Blog", blogSchema);
+
+export default Blog;
