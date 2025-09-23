@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = "http://localhost:4000"; // Adjust as needed
+const API_URL = "https://blog-post-backend-z44y.onrender.com" ;
 
 const CreateBlog = () => {
   const [title, setTitle] = useState("");
@@ -18,25 +18,23 @@ const CreateBlog = () => {
     try {
       const res = await fetch(`${API_URL}/api/blog/`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        credentials: "include", // include cookies automatically
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ title, content }),
       });
 
       const data = await res.json();
 
-      if (res.ok) {
-        setMessage("Blog created successfully!");
-        setTitle("");
-        setContent("");
-      } else {
-        setMessage(data.message || "Failed to create blog");
-      }
+      if (!res.ok) throw new Error(data.message || "Failed to create blog");
+
+      setMessage("Blog created successfully!");
+      setTitle("");
+      setContent("");
+
+      // Redirect after success
+      setTimeout(() => navigate("/blogs"), 1500);
     } catch (err) {
-      setMessage("Network error. Please try again.");
-      console.error(err);
+      setMessage(err.message || "Network error. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -44,7 +42,6 @@ const CreateBlog = () => {
 
   return (
     <div className="max-w-xl mx-auto p-4">
-      {/* View Blogs button */}
       <div className="flex justify-end mb-4">
         <button
           onClick={() => navigate("/blogs")}
@@ -101,4 +98,3 @@ const CreateBlog = () => {
 };
 
 export default CreateBlog;
-    
