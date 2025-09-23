@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = "http://localhost:4000"; // Adjust as needed
+const API_URL = "https://blog-post-backend-52r5.onrender.com"; // Adjust as needed
 
 const Login = () => {
   const [email, setEmail] = useState("");
