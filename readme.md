@@ -58,4 +58,5 @@ Server runs on `http://localhost:5000`
 - `POST /api/user/login`
 - `GET /api/blog?page=1&limit=10`
 - `POST /api/blog`
+- `PUT /api/blog/:id`
 - `DELETE /api/blog/:id`
