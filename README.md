@@ -13,7 +13,7 @@ React.js frontend with Node.js/Express backend.
 ### Clone Repository
 ```bash
 git clone "https://github.com/gaganpandey1005/Blog-post.git"
-cd blog-platform
+git pull origin frontend
 ```
 
 ### Frontend Setup
@@ -35,4 +35,5 @@ npm start
 - `POST /api/user/login`
 - `GET /api/blog?page=1&limit=10`
 - `POST /api/blog`
+- `PUT /api/blog/:id`
 - `DELETE /api/blog/:id`
