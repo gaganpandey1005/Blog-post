@@ -18,7 +18,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: ["https://blog-post-0c3p.onrender.com", "http://localhost:5173"], // Replace with your frontend URL
+    origin: ["https://blog-post-gbl5.onrender.com", "http://localhost:5173"], // Replace with your frontend URL
     credentials: true,
   })
 );
