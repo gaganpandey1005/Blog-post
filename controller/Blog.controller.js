@@ -7,6 +7,7 @@ import jwt from "jsonwebtoken";
 export const createBlog = async (req, res) => {
   const { title, content } = req.body;
   const token = req.cookies?.token;
+  console.log(token);
   
 
   let userId;

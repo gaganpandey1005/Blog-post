@@ -77,7 +77,7 @@ export const login= async (req, res) => {
 res.cookie("token", token, {
   httpOnly: true, // cannot be accessed by JS (good!)
   secure: process.env.NODE_ENV === "production", // cookie only sent over HTTPS in prod
-  sameSite: "lax", // "lax" allows sending cookie on top-level navigation; "strict" may break cross-site logins
+  sameSite: "none", // "lax" allows sending cookie on top-level navigation; "strict" may break cross-site logins
   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
 });
 
