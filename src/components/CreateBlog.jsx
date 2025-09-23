@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = "https://blog-post-backend-z44y.onrender.com"; // Adjust as needed
+const API_URL = "http://localhost:4000"; // Adjust as needed
 
 const CreateBlog = () => {
   const [title, setTitle] = useState("");
