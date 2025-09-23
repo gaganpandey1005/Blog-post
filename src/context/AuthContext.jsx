@@ -14,7 +14,6 @@ export const AuthProvider = ({ children }) => {
   }, [token]);
 
   const login = (token, userData) => {
-    console.log("Storing token:", token);
     Cookies.set("token", token, { expires: 7 }); // 7 days expiry
     setToken(token);
     setUser(userData);

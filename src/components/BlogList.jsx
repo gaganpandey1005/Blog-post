@@ -9,6 +9,9 @@ const BlogList = () => {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [editingId, setEditingId] = useState(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editContent, setEditContent] = useState("");
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -61,6 +64,46 @@ const BlogList = () => {
     }
   };
 
+  const handleEdit = (blog) => {
+    setEditingId(blog._id);
+    setEditTitle(blog.title);
+    setEditContent(blog.content);
+  };
+
+  const handleUpdate = async (id) => {
+    try {
+      const res = await fetch(`${API_URL}/api/blog/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({
+          title: editTitle,
+          content: editContent,
+        }),
+      });
+
+      if (res.ok) {
+        setEditingId(null);
+        setEditTitle("");
+        setEditContent("");
+        fetchBlogs();
+      } else {
+        const data = await res.json();
+        console.error("Update failed:", data.message || "Unknown error");
+      }
+    } catch (err) {
+      console.error("Error updating blog:", err);
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setEditTitle("");
+    setEditContent("");
+  };
+
   if (loading) return <p>Loading blogs...</p>;
 
   return (
@@ -97,20 +140,63 @@ const BlogList = () => {
             key={blog._id}
             className="border p-4 mb-4 rounded-md shadow hover:shadow-md transition"
           >
-            <h2 className="text-xl font-semibold">{blog.title}</h2>
-            <p className="mt-2">{blog.content.substring(0, 150)}...</p>
-            <p className="text-gray-500 text-sm mt-1">
-              {new Date(blog.createdAt).toLocaleDateString()}
-            </p>
+            {editingId === blog._id ? (
+              // Edit mode
+              <div>
+                <input
+                  type="text"
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                  className="w-full text-xl font-semibold mb-2 p-2 border rounded"
+                />
+                <textarea
+                  value={editContent}
+                  onChange={(e) => setEditContent(e.target.value)}
+                  className="w-full mt-2 p-2 border rounded"
+                  rows={4}
+                />
+                <div className="flex gap-2 mt-3">
+                  <button
+                    onClick={() => handleUpdate(blog._id)}
+                    className="text-green-600 hover:underline"
+                  >
+                    Save
+                  </button>
+                  <button
+                    onClick={handleCancelEdit}
+                    className="text-gray-600 hover:underline"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ) : (
+              // View mode
+              <div>
+                <h2 className="text-xl font-semibold">{blog.title}</h2>
+                <p className="mt-2">{blog.content.substring(0, 150)}...</p>
+                <p className="text-gray-500 text-sm mt-1">
+                  {new Date(blog.createdAt).toLocaleDateString()}
+                </p>
 
-            {/* Delete button for author */}
-            {user && blog.author === user.id && (
-              <button
-                onClick={() => handleDelete(blog._id)}
-                className="text-red-600 mt-2 hover:underline"
-              >
-                Delete
-              </button>
+                {/* Update and Delete buttons for author */}
+                {user && blog.author === user.id && (
+                  <div className="flex gap-3 mt-2">
+                    <button
+                      onClick={() => handleEdit(blog)}
+                      className="text-blue-600 hover:underline"
+                    >
+                      Update
+                    </button>
+                    <button
+                      onClick={() => handleDelete(blog._id)}
+                      className="text-red-600 hover:underline"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
+              </div>
             )}
           </div>
         ))
