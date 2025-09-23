@@ -13,7 +13,7 @@ Node.js/Express backend with MongoDB.
 ### Clone Repository
 ```bash
 git clone "https://github.com/gaganpandey1005/Blog-post.git"
-cd blog-platform/backend
+git pull origin backend
 ```
 
 ### Install Dependencies
@@ -27,7 +27,6 @@ Create `.env` file:
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/blog-platform
 JWT_SECRET=your-jwt-secret-key
-CORS_ORIGIN=http://localhost:3000
 ```
 
 ## Run Backend
